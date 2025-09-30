@@ -1,0 +1,112 @@
+package com.btl.View;
+
+import javafx.application.Application;
+import javafx.geometry.*;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.text.*;
+import javafx.stage.Stage;
+
+public class loginPage extends Application {
+
+    private Stage primaryStage;
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+    @Override
+    public void start(Stage stage) {
+        this.primaryStage = stage;
+
+        // Left Panel: Branding
+        VBox leftPanel = new VBox(20);
+        leftPanel.setAlignment(Pos.CENTER);
+        leftPanel.setPrefWidth(400);
+        leftPanel.setStyle("-fx-background-color: #f8f9fb;");
+
+        ImageView logo = new ImageView("https://img.icons8.com/ios-filled/100/ffffff/scales.png");
+        logo.setFitWidth(120);
+        logo.setFitHeight(120);
+        logo.setStyle("-fx-background-color: #3c4757; -fx-padding: 20;");
+
+        Label appName = new Label("Bridge To Law");
+        appName.setFont(Font.font("Arial", FontWeight.BOLD, 22));
+
+        Label tagline = new Label("Connecting clients with legal professionals\nfor better justice outcomes");
+        tagline.setFont(Font.font("Arial", FontWeight.NORMAL, 13));
+        tagline.setTextAlignment(TextAlignment.CENTER);
+        tagline.setTextFill(Color.GRAY);
+
+        leftPanel.getChildren().addAll(logo, appName, tagline);
+
+        // Right Panel: Form
+        VBox rightPanel = new VBox(20);
+        rightPanel.setAlignment(Pos.CENTER);
+        rightPanel.setPadding(new Insets(30));
+        rightPanel.setStyle("-fx-background-color: white; -fx-effect: dropshadow(two-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);");
+        rightPanel.setPrefWidth(400);
+
+        Label welcomeLabel = new Label("Welcome to Bridge To Law");
+        welcomeLabel.setFont(Font.font("Arial", FontWeight.BOLD, 20));
+
+        Label loginText = new Label("Login to your account");
+        loginText.setTextFill(Color.GRAY);
+
+        // Toggle Buttons
+        ToggleGroup toggleGroup = new ToggleGroup();
+        ToggleButton clientToggle = new ToggleButton("👤 Client");
+        ToggleButton lawyerToggle = new ToggleButton("⚖ Lawyer");
+        clientToggle.setToggleGroup(toggleGroup);
+        lawyerToggle.setToggleGroup(toggleGroup);
+        clientToggle.setSelected(true);
+
+        HBox toggleButtons = new HBox(10, clientToggle, lawyerToggle);
+        toggleButtons.setAlignment(Pos.CENTER);
+
+        // Inputs
+        TextField emailField = new TextField();
+        emailField.setPromptText("Enter your email");
+
+        PasswordField passwordField = new PasswordField();
+        passwordField.setPromptText("Enter your password");
+
+        CheckBox rememberMe = new CheckBox("Remember Me");
+
+        Button loginButton = new Button("Login");
+        loginButton.setPrefWidth(Double.MAX_VALUE);
+        loginButton.setStyle("-fx-background-color: #3c4757; -fx-text-fill: white; -fx-font-weight: bold;");
+
+        Hyperlink forgotPassword = new Hyperlink("Forgot Password?");
+        Hyperlink signupLink = new Hyperlink("Don't have an account? Sign Up");
+
+        // Sign Up Navigation
+        signupLink.setOnAction(e -> openRegistrationPage());
+
+        VBox form = new VBox(10, toggleButtons, new Label("Email Address"), emailField,
+                new Label("Password"), passwordField, rememberMe, loginButton, forgotPassword, signupLink);
+        form.setPrefWidth(300);
+
+        rightPanel.getChildren().addAll(welcomeLabel, loginText, form);
+
+        // Main Layout
+        HBox mainLayout = new HBox(leftPanel, rightPanel);
+
+        Scene scene = new Scene(mainLayout, 800, 500);
+        stage.setScene(scene);
+        stage.setTitle("Login | Bridge To Law");
+        stage.show();
+    }
+
+    private void openRegistrationPage() {
+        LawyerClientRegistration registrationPage = new LawyerClientRegistration();
+        try {
+            registrationPage.start(primaryStage);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
+}

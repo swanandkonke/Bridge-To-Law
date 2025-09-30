@@ -1,0 +1,115 @@
+package com.btl.View;
+
+import javafx.application.Application;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.stage.Stage;
+
+public class LawyerClientRegistration extends Application {
+
+    private Stage primaryStage;
+
+    private VBox createClientForm() {
+        VBox form = new VBox(10);
+        form.setPadding(new Insets(20));
+        form.setStyle("-fx-background-color: #f9f9f9; -fx-border-color: #ccc;");
+
+        form.getChildren().addAll(
+                new Label("Client Registration"),
+                new TextField("Full Name"),
+                new TextField("Email"),
+                new TextField("Phone Number"),
+                new PasswordField(),
+                new TextField("Location"),
+                new ComboBox<String>(),
+                new TextArea("Legal Issue"),
+                new CheckBox("Agree to Terms"),
+                createSubmitButton("Create Client Account")
+        );
+
+        return form;
+    }
+
+    private VBox createLawyerForm() {
+        VBox form = new VBox(10);
+        form.setPadding(new Insets(20));
+        form.setStyle("-fx-background-color: #f9f9f9; -fx-border-color: #ccc;");
+
+        form.getChildren().addAll(
+                new Label("Lawyer Registration"),
+                new TextField("Full Name"),
+                new TextField("Email"),
+                new TextField("Phone Number"),
+                new PasswordField(),
+                new TextField("Location"),
+                new ComboBox<String>(),
+                new TextField("Years of Experience"),
+                new TextField("Specialization"),
+                new TextArea("Bio"),
+                new CheckBox("Agree to Terms"),
+                createSubmitButton("Create Lawyer Account")
+        );
+
+        return form;
+    }
+
+    private Button createSubmitButton(String text) {
+        Button button = new Button(text);
+        button.setStyle("-fx-background-color: #0b3d91; -fx-text-fill: white;");
+        button.setOnAction(e -> backToLogin()); // 👈 navigate to Login
+        return button;
+    }
+
+    private void backToLogin() {
+        loginPage loginPage = new loginPage();
+        try {
+            loginPage.start(primaryStage); // 👈 back to login screen
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    @Override
+    public void start(Stage stage) {
+        this.primaryStage = stage;
+
+        ToggleGroup toggleGroup = new ToggleGroup();
+        RadioButton lawyerToggle = new RadioButton("Create Lawyer Account");
+        RadioButton clientToggle = new RadioButton("Create Client Account");
+        lawyerToggle.setToggleGroup(toggleGroup);
+        clientToggle.setToggleGroup(toggleGroup);
+        lawyerToggle.setSelected(true);
+
+        HBox toggleBox = new HBox(20, lawyerToggle, clientToggle);
+        toggleBox.setAlignment(Pos.CENTER);
+        toggleBox.setPadding(new Insets(20));
+
+        StackPane formPane = new StackPane();
+        VBox lawyerForm = createLawyerForm();
+        VBox clientForm = createClientForm();
+        formPane.getChildren().addAll(lawyerForm, clientForm);
+        clientForm.setVisible(false);
+
+        toggleGroup.selectedToggleProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal == lawyerToggle) {
+                lawyerForm.setVisible(true);
+                clientForm.setVisible(false);
+            } else {
+                lawyerForm.setVisible(false);
+                clientForm.setVisible(true);
+            }
+        });
+
+        VBox mainLayout = new VBox(toggleBox, formPane);
+        mainLayout.setAlignment(Pos.TOP_CENTER);
+        mainLayout.setPadding(new Insets(30));
+
+        Scene scene = new Scene(mainLayout, 600, 700);
+        stage.setTitle("Register on Bridge To Law");
+        stage.setScene(scene);
+        stage.show();
+    }
+}
